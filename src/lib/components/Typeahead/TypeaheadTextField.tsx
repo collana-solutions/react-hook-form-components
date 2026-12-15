@@ -50,7 +50,7 @@ const TypeaheadTextField = <T extends FieldValues, TRenderAddon = unknown>(props
     hideValidationMessages,
   } = useFormContext<T>();
 
-  const fieldError = get(errors, name) as FieldError | undefined;
+  const fieldError: FieldError | undefined = get(errors, name);
   const hasError = useMemo(() => !!fieldError, [fieldError]);
   const errorMessage = useMemo(() => String(fieldError?.message), [fieldError]);
   const hideErrorMessage = useMemo(() => hideValidationMessages || hideValidationMessage, [hideValidationMessages, hideValidationMessage]);
