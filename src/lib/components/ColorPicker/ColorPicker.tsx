@@ -68,7 +68,7 @@ const ColorPicker = <T extends FieldValues>(props: ColorPickerInputProps<T>) => 
   const isDisabled = formDisabled || disabled;
   const fieldValue = watch(name) as string | undefined;
   const color = useMemo(() => new TinyColor(fieldValue), [fieldValue]);
-  const fieldError = get(errors, name) as FieldError | undefined;
+  const fieldError: FieldError | undefined = get(errors, name);
   const hideErrorMessage = useMemo(() => hideValidationMessages || hideValidationMessage, [hideValidationMessages, hideValidationMessage]);
   const hasError = useMemo(() => !!fieldError, [fieldError]);
   const errorMessage = useMemo(() => String(fieldError?.message), [fieldError]);

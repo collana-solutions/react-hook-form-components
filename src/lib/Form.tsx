@@ -80,8 +80,18 @@ const Form = <T extends FieldValues>({
   const formMethods = useForm<T, unknown, T>({ resolver, defaultValues: revivedDefaultValues });
   const autoSubmitHandler = useAutoSubmit({ onSubmit, formMethods, autoSubmitConfig });
 
+  // The context is shared by forms of every shape, useFormContext casts it back to FormContextProps<T>.
+  const contextValue = {
+    requiredFields,
+    disabled,
+    hideValidationMessages,
+    disableAriaAutocomplete,
+    ...formMethods,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  } as FormContextProps<any>;
+
   return (
-    <FormContext.Provider value={{ requiredFields, disabled, hideValidationMessages, disableAriaAutocomplete, ...formMethods }}>
+    <FormContext.Provider value={contextValue}>
       <form
         ref={(elem) => {
           if (formRef) {
